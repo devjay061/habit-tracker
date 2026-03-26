@@ -36,9 +36,17 @@ def show_streak():
 
         print(f"Current streak: {streak} days")
 
+def already_logged():
+    if not os.path.exists(fname):
+        return False
+    with open(fname, mode='r') as file:
+        content = list(csv.reader(file))
+        content = content[1:]  # Skip header
+        if content[-1][0] == str(date.today()):
+            return True
+    return False
+
 def main():
-    
-    
     while True:
         print("\nHabit Tracker")
         print("1. Add today's habit")
@@ -47,7 +55,10 @@ def main():
         choice = input("Choose an option: ")
 
         if choice == '1':
-            add()
+            if already_logged():
+                print("You have already logged today's habit.")
+            else:
+                add()
         elif choice == '2':
             show_streak()
         elif choice == '3':
